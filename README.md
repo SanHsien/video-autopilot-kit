@@ -145,3 +145,7 @@ CI 會額外驗證：
 - License：MIT
 
 上游可能比本 fork 更新；同步前先執行 `python tools/check_upstream_updates.py`，逐筆評估再 merge / cherry-pick。fork 的價值在於 **Windows-first 採用、驗證與維護差異**，不是把上游成果重新署名。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
