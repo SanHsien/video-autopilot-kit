@@ -90,7 +90,7 @@ Python 需求為 **3.9+**（Path 1 桌面工作台／EXE 的影像執行環境�
 - **Channel ops**：追蹤與 system-health 工具。
 - **CapCut helpers**：Windows-first 的草稿、程序與 post-export 輔助流程。
 
-深入方法論與知識庫仍由上游專案持續演進；本 fork 不把上游研究內容重新包裝成 SanHsien 原創成果。
+深入方法論與知識庫來自上游，上游已停止維護；本 fork 不把上游研究內容重新包裝成 SanHsien 原創成果。
 
 ## 資料與隱私邊界
 
@@ -144,7 +144,7 @@ CI 會額外驗證：
 - Maintained fork：[`SanHsien/video-autopilot-kit`](https://github.com/SanHsien/video-autopilot-kit)
 - License：MIT
 
-上游可能比本 fork 更新；同步前先執行 `python tools/check_upstream_updates.py`，逐筆評估再 merge / cherry-pick。fork 的價值在於 **Windows-first 採用、驗證與維護差異**，不是把上游成果重新署名。
+上游已在 2026-11-19 停止維護（v0.29.0 移除所有程式），本 fork 繼續維護。同步前先執行 `python tools/check_upstream_updates.py`，逐筆評估再 merge / cherry-pick。fork 的價值在於 **Windows-first 採用、驗證與維護差異**，不是把上游成果重新署名。
 
 ---
 

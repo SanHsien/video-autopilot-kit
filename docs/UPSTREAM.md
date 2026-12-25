@@ -227,3 +227,10 @@ Path 1（`path1_core.py`、`path1_gui.py`、EXE 打包）本批次上游完全�
 
 `6dc9ad8`（水位）之後 `upstream/main` **0 個新 commit**；open PR 最大仍是 #13、open issue 仍為 0，
 水位不動。
+
+## 2026-12-25：審至 `d477998`（上游已退役）
+
+- commit：4 筆，都是 v0.29.0 退役版，不引用。上游已停止維護。
+- PR：`#41` 就是這次退役。
+
+理由見 [`DECISIONS.md`](DECISIONS.md) 同日條目。

@@ -90,7 +90,7 @@ This is not a single "auto-edit" script. It is a set of composable workflows and
 - **Channel operations**: tracking and system-health utilities.
 - **CapCut helpers**: Windows-first draft, process, and post-export helpers.
 
-The deeper methodology and knowledge base continue to evolve upstream. This fork does not repackage upstream research as original SanHsien work.
+The deeper methodology and knowledge base come from upstream, which was retired on 2026-11-19 (v0.29.0 removed all of its code); this fork continues on its own. This fork does not repackage upstream research as original SanHsien work.
 
 ## Data and privacy boundaries
 
