@@ -10,7 +10,7 @@
 
 `origin` 是 `SanHsien/video-autopilot-kit`，`upstream` 是原作者 repo。保留上游作者與授權標示，
 本 fork 的維護差異記在 `FORK.md` 與 `docs/DECISIONS.md`。
-主要開發與完整驗收環境是 Windows 11 + PowerShell；跨平台相容性由 Ubuntu CI 補證。
+主要開發與完整驗收環境是 Windows 11 + PowerShell；CI 也只在 Windows 跑。
 
 ## 硬性邊界
 

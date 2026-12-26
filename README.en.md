@@ -13,7 +13,7 @@ Compared with the shared ancestor, this maintained line adds or strengthens:
 - **Windows-first development and validation** with a reproducible venv, a canonical PowerShell gate, and Windows-specific regression tests.
 - **Path 1 desktop workbench** using Tkinter while keeping editing rules in the existing Programmatic core.
 - **Portable Windows EXE** built with PyInstaller and capable of bundling `ffmpeg`, `ffprobe`, NumPy, and Pillow; missing required dependencies fail closed.
-- **Windows + Ubuntu CI**: Windows runs the full development gate plus EXE build/smoke tests, while Ubuntu provides cross-platform evidence.
+- **Windows CI**: runs the full development gate plus EXE build/smoke tests, and also tests the lowest supported Python, 3.9.
 - **CodeQL, Dependabot, and upstream tracking** so upstream changes are reviewed individually instead of blindly overwriting fork fixes.
 - **Windows reliability fixes** around CapCut atomic writes, process shutdown, UTF-8/CJK subprocess handling, and optimized-mode guards.
 
@@ -116,7 +116,7 @@ pwsh -NoProfile -File tools\dev_check.ps1
 
 CI additionally verifies:
 
-- Ubuntu / Python 3.9: compile, Ruff, pytest, and system health.
+- Windows / Python 3.9: compile, Ruff, pytest, and system health.
 - Windows / Python 3.14: the canonical full development gate.
 - Windows: a real `video-autopilot-path1.exe` build, followed by GUI startup and bundled `ffmpeg` / `ffprobe` / NumPy / Pillow checks.
 - CodeQL: Python security analysis.

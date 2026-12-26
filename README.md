@@ -13,7 +13,7 @@
 - **Windows-first 開發與驗收**：可重現的 venv、PowerShell 一鍵 gate、Windows-specific regression tests。
 - **Path 1 桌面工作台**：Tkinter GUI 包住既有 Programmatic 核心，不把剪輯規則重寫在 UI 裡。
 - **可攜 Windows EXE**：PyInstaller 單檔建置，可內嵌 `ffmpeg`、`ffprobe`、NumPy、Pillow，建置時缺依賴會 fail-closed。
-- **Windows + Ubuntu CI**：Windows 跑完整開發 gate 與 EXE build/smoke test；Ubuntu 補跨平台相容性。
+- **Windows CI**：跑完整開發 gate 與 EXE build/smoke test，另測最低版 Python 3.9。
 - **CodeQL、Dependabot、upstream tracking**：上游更新逐筆審查，不盲目覆蓋 fork 修正。
 - **Windows 可靠性修補**：包含 CapCut 原子寫入、程序關閉、UTF-8/CJK subprocess 與 optimized mode guard 等回歸保護。
 
@@ -116,7 +116,7 @@ pwsh -NoProfile -File tools\dev_check.ps1
 
 CI 會額外驗證：
 
-- Ubuntu / Python 3.9：compile、Ruff、pytest、system health。
+- Windows / Python 3.9：compile、Ruff、pytest、system health。
 - Windows / Python 3.14：完整開發 gate。
 - Windows：實際 build `video-autopilot-path1.exe`，再驗證 GUI 啟動與內嵌 `ffmpeg` / `ffprobe` / NumPy / Pillow。
 - CodeQL：Python security analysis。

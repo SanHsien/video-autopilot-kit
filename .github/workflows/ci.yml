@@ -13,16 +13,14 @@ permissions:
 jobs:
   test:
     name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
-    # setup-python has no Python 3.9 build for Ubuntu 26.04 (ubuntu-latest), so 3.9 is pinned to 24.04;
-    # re-evaluate when the ubuntu-24.04 runner is retired or stops supporting 3.9.
-    runs-on: ${{ matrix.runner || matrix.os }}
+    # Fork: Windows only. 3.9 is the lowest supported Python; the full gate and the EXE run on 3.14.
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
-            runner: ubuntu-24.04
+          - os: windows-latest
             python-version: "3.9"
           - os: windows-latest
             python-version: "3.14"
@@ -46,18 +44,11 @@ jobs:
           python -m pip install -r requirements-dev.txt
           python -m pip install "numpy>=1.26" "Pillow>=10"
 
-      - name: Install Path 1 build dependencies on Windows
-        if: runner.os == 'Windows'
+      - name: Install Path 1 build dependencies
+        if: matrix.python-version == '3.14'
         run: python -m pip install -r requirements-build.txt
 
-      - name: Install ffmpeg on Ubuntu
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-
-      - name: Install ffmpeg on Windows
-        if: runner.os == 'Windows'
+      - name: Install ffmpeg
         shell: pwsh
         run: |
           choco install ffmpeg -y --no-progress
@@ -67,33 +58,33 @@ jobs:
           if (-not $ffmpegExe) { throw "Chocolatey FFmpeg binary not found" }
           $ffmpegExe.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
-      - name: Compile maintained Python files on Ubuntu
-        if: runner.os == 'Linux'
+      - name: Compile maintained Python files on Python 3.9
+        if: matrix.python-version == '3.9'
         run: python -m compileall -q src examples tools tests
 
-      - name: Lint maintained code on Ubuntu
-        if: runner.os == 'Linux'
+      - name: Lint maintained code on Python 3.9
+        if: matrix.python-version == '3.9'
         run: python -m ruff check tests tools
 
-      - name: Run pytest on Ubuntu
-        if: runner.os == 'Linux'
+      - name: Run pytest on Python 3.9
+        if: matrix.python-version == '3.9'
         run: python -m pytest -q
 
-      - name: Full system health on Ubuntu
-        if: runner.os == 'Linux'
+      - name: Full system health on Python 3.9
+        if: matrix.python-version == '3.9'
         run: python src/system_health.py
 
       - name: Canonical Windows development gate
-        if: runner.os == 'Windows'
+        if: matrix.python-version == '3.14'
         shell: pwsh
         run: pwsh -NoProfile -File tools/dev_check.ps1
 
       - name: Build Path 1 portable EXE
-        if: runner.os == 'Windows'
+        if: matrix.python-version == '3.14'
         run: python build_exe.py
 
       - name: Smoke packaged Path 1 GUI and bundled dependencies
-        if: runner.os == 'Windows'
+        if: matrix.python-version == '3.14'
         shell: pwsh
         run: |
           $exe = (Resolve-Path "dist/video-autopilot-path1.exe").Path

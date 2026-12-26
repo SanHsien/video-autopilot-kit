@@ -412,3 +412,9 @@ issue 水位維持 0（實查上游 issue 數為 0）。
 - 上游之後不會再有可用的修正，本 repo 的修正都由自己負責。上游檢查保留，用來發現上游恢復維護或變更授權。
 
 水位：commit `d4779985c22b86368cdacb9b22407b71e9428b34`；PR `#41`；issue `#38`。
+
+## 2026-12-26：CI 只在 Windows 跑
+
+維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。Ubuntu 的 Python 3.9 測試改在 Windows 跑（編譯、Ruff、單元測試、system health）；3.14 仍跑完整閘門與 EXE 建置。
+
+**重審條件**：要在 Linux 或 macOS 上實際使用時。
