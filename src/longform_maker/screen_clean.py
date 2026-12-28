@@ -18,6 +18,7 @@ Iron rule (M104 — locked in after a privacy leak shipped and got caught):
     Floating windows in mid-frame (notifications / chat popups / recorder panels
     dragged out mid-take) still require a dense full-frame scan of the final cut
     (delivery_qa.render_fullframe_sheets -> review every sheet).
+    `screen_privacy_scan.py` lists the times where readable secrets are on screen; run it first.
 
 Self-test (real ffmpeg, M97): `python screen_clean.py`
 Subprocess capture always uses encoding='utf-8', errors='replace' (cp950-safe, M102).

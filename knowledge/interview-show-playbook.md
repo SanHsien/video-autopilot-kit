@@ -130,7 +130,8 @@
 ## §7 剪輯規則
 
 - **砍的是漫談不是停頓**：整段沒資訊量 → 剪整段；不要把每個呼吸都剪掉，人會變機關槍。
-- **來賓螢幕錄影＝預設有毒**：先過 `src/longform_maker/screen_clean.py` ＋全幀掃描
+- **來賓螢幕錄影＝預設有毒**：先過 `src/longform_maker/screen_clean.py`，
+  再用 `src/longform_maker/screen_privacy_scan.py` 找出金鑰與證號出現的時間，最後仍要全幀掃描
   （來賓的通知／私訊／分頁／後台）。**比自己的素材更嚴** —— 洩漏的是別人的隱私
   （見 [`meta-lessons.md`](meta-lessons.md) M91）。
 - 分軌各自過音訊鏈（壓縮＋loudnorm）再混，不要混完才處理。

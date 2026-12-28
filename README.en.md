@@ -61,7 +61,7 @@ The desktop workbench covers the main Programmatic workflows:
 - Shorts `scan → edit plan → build + QA`
 - competitor-rhythm measurement
 - delivery QA
-- screen-recording cleanup
+- screen-recording cleanup, plus a CLI scan (`src/longform_maker/screen_privacy_scan.py`, Windows) that lists when keys, ID numbers or sensitive pages are visible
 - ffmpeg / ffprobe / NumPy / Pillow dependency checks
 
 Long-running media jobs execute in the background. Media, plans, and outputs stay in the local folders selected by the user.

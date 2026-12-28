@@ -418,3 +418,11 @@ issue 水位維持 0（實查上游 issue 數為 0）。
 維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。Ubuntu 的 Python 3.9 測試改在 Windows 跑（編譯、Ruff、單元測試、system health）；3.14 仍跑完整閘門與 EXE 建置。
 
 **重審條件**：要在 Linux 或 macOS 上實際使用時。
+
+## 2026-12-29：新增螢幕錄影隱私掃描
+
+- **缺口**：`screen_clean` 只切頭尾與邊緣，畫面中央的金鑰、證號只能靠人逐格看。
+- **做法**：每 0.5 秒取一格，去掉沒變的畫面，用 Windows 內建 OCR 讀字，再套用 `SanHsien/agent-safety-checks` 的規則。規則不複製進來，找不到就回結束碼 2。
+- **出處**：先去相近畫格再做 OCR 的順序參考 [auto-edit-workspace](https://github.com/dean9703111/auto-edit-workspace)（林鼎淵，程式碼 MIT）。它的內建辨識用 macOS Vision、Windows 預設略過；這裡為 Windows 重新撰寫，沒有複製程式碼。感謝作者。
+- **不做**：不自動模糊命中區域（OCR 位置不夠準，糊錯會給人已處理的錯覺）；不接進 Path 1 EXE（規則檔在另一個 repo，EXE 拿不到）。
+- **限制**：小字、低對比、出現不到 0.5 秒的內容會漏，沒命中不代表乾淨。

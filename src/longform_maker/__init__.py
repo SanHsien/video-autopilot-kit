@@ -2,13 +2,14 @@
 """
 longform_maker — ffmpeg-first helpers for teaching long-form video builds.
 
-Ported from a production long-form pipeline (v0.7.0). Three modules:
+Ported from a production long-form pipeline (v0.7.0). Four modules:
 
 | Module | What |
 |---|---|
 | `fx_lib.py` | easing / stagger / grain·vignette·chromatic texture pass / sub-pixel Ken Burns (replaces jittery integer `zoompan`) / glow·bloom·light-sweep / synthesized SFX (whoosh/pop/tick/hit/riser) |
 | `word_captions.py` | **M105** word-level caption timing — whisper `word_timestamps` -> smart CJK line-breaking with real word times (never hand-split coarse segments; they drift 2-3 s) + optional per-line keyword emphasis |
 | `screen_clean.py` | **M104** screen-recording sanitizer — mandatory head/tail trim (recorder UI lives at both ends) + crop browser/IDE chrome + blur-pad to canvas + strip audio + fixed blur boxes for on-screen names |
+| `screen_privacy_scan.py` | reads the text in a recording (OCR built into Windows) and reports the times where a key, an ID number or a sensitive page is visible; CLI only |
 
 Each module is import-light and ships a real-ffmpeg self-test:
 `python fx_lib.py` / `python word_captions.py` / `python screen_clean.py`.

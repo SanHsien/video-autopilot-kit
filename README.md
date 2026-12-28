@@ -85,6 +85,7 @@ Python 需求為 **3.9+**（Path 1 桌面工作台／EXE 的影像執行環境�
 
 - **教學／長片**：腳本、企劃、交付 QA 與可重用的長片模組。
 - **Shorts / Reels 類直式影片**：scan、企劃、build、平台感知 gate 與 QA。
+- **螢幕錄影隱私掃描**：`python src/longform_maker/screen_privacy_scan.py 錄影.mp4` 用 Windows 內建文字辨識列出金鑰、證號與敏感頁面出現的時間，不上傳、不印出內容。規則來自 [agent-safety-checks](https://github.com/SanHsien/agent-safety-checks)；結束碼 2 代表沒掃完，不能當成乾淨。
 - **線上訪談**：邀請、來賓研究、企劃文件與來源檢查。
 - **競品拆解**：剪點、節奏、換句、音量等量測；OCR 為選配。
 - **Channel ops**：追蹤與 system-health 工具。

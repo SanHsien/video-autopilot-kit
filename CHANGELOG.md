@@ -1,5 +1,10 @@
 ## Unreleased — gates fail closed on malformed input; media fixes found in upstream review (2026-10-25)
 
+- **Added (2026-12-29):** `src/longform_maker/screen_privacy_scan.py` scans a screen recording for text that must not
+  be published. It samples every 0.5 s, skips unchanged frames, reads them with the OCR built into Windows and applies
+  the rules of `SanHsien/agent-safety-checks`. Output has times and categories only. Exit 2 means the scan is incomplete.
+  Sampling order after `dean9703111/auto-edit-workspace` (code MIT, 林鼎淵); written from scratch.
+
 - **Fixed (upstream review 2026-11-21, each with a reproducing test):** the channel-state setup steps
   pointed at the repo root while `src/channel_tracker.py` reads `src/channel_state.json`. The
   `interview_autopilot` SKIP hint now derives the path from `channel_tracker.STATE_PATH`, and
